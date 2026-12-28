@@ -1,0 +1,483 @@
+Bro, this is the final consolidated revision of the existing master plan. All five corrections have been incorporated.
+This document is now the authoritative implementation plan. Earlier instructions that conflict with these requirements are superseded. Existing compatible design, preservation, security and testing requirements remain applicable.
+1. Project scope
+The implementation will deliver:
+- Layout A — Classic: Preserved original homepage with the unwanted Prism sculpture removed.
+- Layout B — Golden: Premium metallic and Liquid Glass homepage.
+- Secure Layout Manager at /layout.
+- Persistent local layout selection.
+- Authenticated, isolated previews.
+- Golden light and dark appearances.
+- Shared catalogue and search functionality.
+- Professional navigation, footer and public information pages.
+- Accessibility, responsive optimization and regression verification.
+All previous infrastructure investigation and configuration instructions are superseded and excluded from this implementation.
+Existing games, tools and adaptive graphics infrastructure remain protected.
+2. Classic preservation and Prism removal
+Classic must preserve
+- Original typography and colour palette.
+- Existing visual identity and layout.
+- Header and project-card presentation.
+- Star field and unrelated animations.
+- Existing project artwork.
+- Cursor effects.
+- Music controls.
+- Graphics preferences.
+- Filtering, sharing and navigation functionality.
+- Existing responsive behavior.
+Shared public features should follow Classic's existing visual conventions.
+Golden's metallic design and Liquid Glass navigation must never be applied to Classic.
+Prism removal
+Remove the existing Prism sculpture from both finished homepage layouts, including its directly associated:
+- GPU geometry.
+- Canvas representation.
+- Static fallback image.
+- Loading presentation.
+- Decorative dial.
+- Caption.
+- Initialization references.
+- Reserved spacing and layout dimensions.
+Relevant files include:
+public/index.html
+public/assets/css/studio.css
+public/assets/images/prism-orbit.jpg
+src/lab.js
+src/graphics/prism.js
+src/graphics/flow.js
+src/graphics/compat.js
+Preserve recoverable Prism source files and assets until their dependencies have been verified.
+Only sculpture-specific functionality may be removed from active presentation.
+The Ron Translator .ron-card-orbit, unrelated project animations and shared graphics functionality must remain intact.
+3. Layout architecture and route ownership
+Retain the existing multi-page HTML, CSS, JavaScript, Three.js and esbuild architecture.
+Introduce independently maintainable layout templates with shared functional modules and an explicit layout registry.
+Permitted identifiers:
+classic
+golden
+Default layout: Classic.
+Route	Presentation
+/	Currently selected layout
+/#projects	Layout-specific project collection
+/#games	Layout-specific Games filter
+/about/	Selected layout
+/whats-new/	Selected layout
+/help/	Selected layout
+/contact/	Selected layout
+/terms/	Selected layout
+/privacy/	Selected layout
+/cookies/	Selected layout
+/acceptable-use/	Selected layout
+/security/	Selected layout
+/accessibility/	Selected layout
+/layout	Protected portal following the selected layout
+/layout/preview/classic	Protected Classic preview
+/layout/preview/golden	Protected Golden preview
+/sites/**	Existing independent experiences
+Missing routes	Layout-aware custom 404
+No Golden stylesheets, navigation, graphics renderer or layout-management behavior may be injected into existing games or tools.
+4. Local publishing and persistence
+The Layout Manager will operate through a local development application with persistent settings.
+SQLite may be used for local transactional storage, subject to compatibility verification.
+Local functionality
+- Persist the active local layout.
+- Default to Classic.
+- Retain the selection across local application restarts.
+- Allow authenticated layout changes.
+- Maintain publication revisions.
+- Provide isolated previews.
+- Support concurrent-update protection.
+- Provide safe failure recovery.
+Local versus production behavior
+Capability	Current implementation scope
+Persistent local layout selection	Included
+Local authenticated publication	Included
+Multiple browsers accessing the same local application	Included
+Local configuration recovery	Included
+Production-wide layout publication	Deferred
+Changing the homepage for live visitors	Deferred
+Local SQLite persistence does not automatically change the homepage for live visitors.
+Production-wide publishing requires a separately approved persistence solution and remains outside this implementation.
+The local dashboard must accurately identify its environment and use appropriate confirmation wording:
+You are about to apply the Golden homepage to this local application.
+It must never incorrectly report that a local publication has changed the live website.
+5. Layout Manager and security
+The administration portal remains private and absent from public navigation, search and sitemap entries.
+Dashboard states
+- Currently published local layout.
+- Selected layout.
+- Preview state.
+- Unsaved changes.
+- Confirmation.
+- Saving.
+- Successful persistence.
+- Failed persistence.
+- Unknown publication outcome.
+- Revision conflict.
+- Expired session.
+- Configuration unavailable.
+Previewing must never publish or modify saved visitor preferences.
+Publication workflow
+ 1. Authenticate.
+ 2. Retrieve the active layout and revision.
+ 3. Select Classic or Golden.
+ 4. Optionally preview.
+ 5. Click Save Changes.
+ 6. Explicitly confirm.
+ 7. Validate authorization and request integrity.
+ 8. Perform an atomic conditional update.
+ 9. Confirm persistence.
+10. Refresh the dashboard's published state.
+Interrupted operations must reconcile the actual persisted revision before reporting their outcome.
+Security requirements
+- Server-side authentication and authorization.
+- Argon2id password hashing through an established implementation.
+- Unique cryptographically generated salts.
+- Cryptographically unpredictable session tokens.
+- At least 256 bits of session-token randomness.
+- Protected session-token representations in storage.
+- HttpOnly, Secure and appropriately scoped SameSite cookies.
+- Approximately 30-minute idle expiration.
+- Approximately eight-hour absolute expiration.
+- Immediate logout and session revocation.
+- Credential replacement invalidates existing sessions.
+- Server-enforced login throttling.
+- CSRF and origin validation.
+- Strict layout-identifier validation.
+- Generic authentication errors.
+- Sensitive-data redaction.
+- Secure administration response headers.
+- No credentials in public assets or committed source.
+The temporary password 1234 is restricted to explicitly enabled, isolated local development.
+It must never be accepted as a production credential.
+Missing authentication configuration must fail safely without introducing a bypass.
+6. Golden visual direction
+Golden remains the flagship visual experience.
+Material identity
+- Flowing satin-metal surfaces.
+- Fine directional brushed-metal texture.
+- Smooth three-dimensional folds.
+- Curved metallic ribbons.
+- Continuous luminous highlights.
+- Physically connected lighting.
+- Dimensional reflections.
+- Translucent Liquid Glass.
+- Coordinated appearance transitions.
+Pearl — Light appearance
+Pearl white, ivory, silver, champagne, soft gold and deep readable ink.
+Obsidian — Dark appearance
+Obsidian, graphite, carbon, dark bronze, burnished gold and warm white.
+The previously established colour tokens remain provisional starting values.
+Flat gradients, ordinary gold borders, generic glass cards and basic neon effects are insufficient as Golden's primary material treatment.
+Mandatory visual approval
+Before constructing the complete Golden homepage, produce an isolated visual foundation containing:
+- Pearl and Obsidian environments.
+- Moving metallic folds.
+- Luminous ribbons.
+- Surface texture.
+- Glass material.
+- Preliminary dimensional toggle.
+- Coordinated lighting transition.
+- Desktop and mobile compositions.
+Stop and obtain your explicit approval before continuing.
+⚠️ The original 10-second reference video remains unavailable to me. Please provide it again before the visual prototype phase.
+Its exact movement, proportions, reflections and timing must be examined before finalizing the design.
+7. Graphics and adaptive performance
+Reuse the existing controller:
+public/assets/js/performance.js
+Its implementation remains protected.
+Golden will consume the existing interfaces, including:
+- LabsPerformance.create()
+- LabsPerformance.scale()
+- policy.levels
+- policy.select()
+- policy.sample()
+- policy.onChange()
+- policy.reset()
+- policy.dispose()
+Reinspect the current working implementation and any newly available unfinished graphics work before integration.
+Rendering hierarchy
+WebGPU
+   ↓
+WebGL 2
+   ↓
+Animated Canvas 2D
+   ↓
+Animated CSS material
+   ↓
+Static metallic artwork
+Preserve the existing graphics profiles:
+- Auto.
+- Ultra.
+- High.
+- Balanced.
+- Performance.
+- Compatibility.
+- Static.
+Golden may define its own rendering workload budgets through the existing controller.
+Mandatory requirements:
+- One active background renderer per document.
+- No duplicate adaptive controller.
+- No unnecessary continuous animation loops.
+- Controlled backing resolution.
+- Measured quality adaptation.
+- Manual-quality locks.
+- Visibility-aware suspension.
+- Bounded graphics recovery.
+- Proper resource disposal.
+- No repeated shader compilation during ordinary theme changes.
+- Reduced-motion alternatives.
+- Usable content throughout graphics failure.
+8. Signature glass toggle
+Create an original dimensional capsule with:
+- Translucent outer material.
+- Reflective edges.
+- Internal depth.
+- Raised circular thumb.
+- Contact shadows.
+- Original sun and moon symbols.
+- Coordinated environmental illumination.
+A shared transition timeline should synchronize the thumb, icons, reflections, metallic background, navigation, cards and text.
+Support smooth reversal during repeated activation.
+Visitor appearance preference:
+labs.golden.theme.v1
+Resolution order:
+1. Valid explicit visitor preference.
+2. Operating-system appearance.
+3. Pearl light appearance.
+Initialization must prevent incorrect theme flashes and tolerate unavailable storage.
+The Golden appearance preference remains independent of the selected homepage layout and existing game and tool preferences.
+9. Public website experience
+Retain all previously approved public-facing improvements.
+Golden navigation
+Desktop: Floating Liquid Glass navigation.
+Mobile: Dedicated floating bottom navigation:
+Home    Games    Tools    Search    More
+The More menu includes appropriate music, graphics, sharing, appearance and informational actions.
+Account for safe areas, browser toolbars, virtual keyboards, touch targets and landscape orientation.
+Additional features
+- Premium Golden project cards.
+- Existing Classic card presentation.
+- Shared search and discovery.
+- Homepage About introduction.
+- Dedicated About page.
+- Searchable Help Centre and FAQ.
+- Maintainable What's New catalogue.
+- Contact and feedback experience.
+- Professional grouped footer.
+- Consistent original interface icons.
+- Intentional loading, empty, offline and error states.
+- Custom 404 with correct response status.
+- Page metadata, canonical URLs and sharing previews.
+- Verified sitemap and indexing restrictions.
+Footer copyright:
+© 2026 LXT Studios. All rights reserved.
+The year must update automatically.
+Content integrity
+- No invented business information.
+- No fictional release dates.
+- No unsupported security or privacy claims.
+- No placeholder destinations presented as functional.
+- No simulated form submissions.
+- No unverified contact or social links.
+Legal pages remain draft content requiring factual confirmation and qualified review.
+10. Auditable destination catalogue
+The implementation must create an auditable catalogue manifest before search integration is accepted.
+10.1 Current verified inventory
+I performed another read-only catalogue consistency check during this revision.
+Category	Verified count
+Games	12
+Individual Legendary Tools utilities	50
+Ron Translator	1
+Standalone Password Generator	1
+ASCII Generator	1
+100 Useful Websites	1
+Individual destinations	66
+Legendary Tools collection hub	1
+Total distinct destinations including hub	67
+Verified individual tool categories
+Category	Count
+Developer	12
+Security	4
+Text	11
+Design	11
+Math	5
+Health	1
+Date	2
+Finance	2
+Data	2
+Total	50
+Current discrepancies and duplicates
+Finding	Result
+Missing individual tool directories	0 detected
+Duplicate catalogue identifiers	0 detected
+Uncatalogued individual tool directories	0 detected
+Missing top-level homepage destinations	0 detected
+Repeated Tools hub link	Detected; deduplicate
+Two password-generator applications	Preserve as distinct destinations
+Website-directory alternate entry	Exclude duplicate search result
+These findings verify current catalogue and filesystem consistency. Functional browser verification remains required.
+10.2 Mandatory manifest
+The future implementation must produce a manifest listing every individual verified destination, containing:
+Field	Purpose
+Identifier	Stable unique identifier
+Name	Actual application title
+Type	Game, tool, utility or collection
+Category	Verified category
+Route	Canonical application URL
+Source entry	Corresponding source document
+Generated entry	Corresponding generated document
+Search inclusion	Included or excluded
+Alias information	Duplicate-route handling
+Verification status	Filesystem and functional results
+The manifest must report actual totals and discrepancies.
+The search system must derive its count from verified records. It must never assume that 66 remains permanently correct.
+11. Protected files and regression boundaries
+Protected games
+Game	Protected route
+2048 Legendary	/sites/2048-legendary/
+Aim Lab Mini	/sites/aim-lab/
+Brick Breaker X	/sites/brick-breaker-x/
+Color Clash	/sites/color-clash/
+Defuse It!	/sites/defuse-it/
+Gravity Shift	/sites/gravity-shift/
+Maze Escape	/sites/maze-escape/
+Neon Snake	/sites/neon-snake/
+Neon Typing Rush	/sites/neon-typing-rush/
+Pixel Survivor	/sites/pixel-survivor/
+Reflex Rush	/sites/reflex-rush/
+Sequence Shock	/sites/sequence-shock/
+Preserve all mechanics, physics, scoring, progression, controls, records, animations, routes and individual themes.
+Protected project areas
+public/sites/**
+public/assets/js/performance.js
+public/assets/js/game-ui.js
+public/assets/css/game-ui.css
+public/assets/css/lxt-brand.css
+public/assets/css/game-cards.css
+public/assets/audio/**
+public/assets/images/branding/**
+scripts/gameplay-check.js
+
+Ready to Upload/**
+.recovery/**
+Existing recovery checkpoints
+Original backup archives
+portfolio/**
+Unrelated working changes
+Also preserve:
+- Existing licences and credits.
+- Existing storage keys.
+- Existing service-worker scopes.
+- Existing game and utility navigation-transition behavior.
+- Existing package version unless separately authorized.
+The current build extracts destination links from homepage markup. The revised build must preserve that established destination set independently of layout selection.
+Any unexpected protected-file difference blocks acceptance.
+12. Mandatory implementation phases and approval checkpoints
+Enforced approval rule
+Every phase requires a complete stop and your explicit approval before the next phase may begin.
+Approval to begin the project authorizes Phase 1 only.
+Approval of an individual phase authorizes the next specified phase only.
+Independent tasks may be identified for planning purposes, but OpenCode must not automatically start another phase, combine phases or bypass a checkpoint.
+Phase	Scope and likely files	Completion evidence	Required checkpoint
+1	Repository preservation, working-tree inventory, reference inspection and catalogue manifest	Recoverable baseline, hashes, verified inventory and discrepancies	STOP — Baseline approval
+2	Layout registry, shared modules, src/lab.js, scripts/build.js	Isolated layouts, preserved routes and Classic behavior	STOP — Architecture approval
+3	Local application, server/**, src/admin/**, authentication and persistence	Secure login, sessions, isolated previews, atomic local publication and recovery	STOP — Security approval
+4	Isolated Golden material prototype, design tokens and preliminary toggle	Reference comparison, Pearl and Obsidian materials, desktop/mobile compositions	STOP — Visual foundation approval
+5	src/graphics/golden*, adaptive integration and fallbacks	Graphics measurements, fallback behavior and cleanup evidence	STOP — Rendering approval
+6	Theme initialization, glass toggle and coordinated animation	Smooth transitions, accessibility, persistence and flash-free initialization	STOP — Toggle approval
+7	Golden homepage, navigation, cards and existing controls	Complete Golden presentation across approved viewports	STOP — Golden homepage approval
+8	Classic Prism removal and minimal integration	Baseline comparison, preserved artwork and corrected spacing	STOP — Classic approval
+9	Public pages, footer, search, support, SEO and content	Verified routes, catalogue reconciliation, content and working links	STOP — Public content approval
+10	Accessibility, performance, responsive and regression suites	Complete verification report, failures and hardware limitations	STOP — Testing approval
+11	Final local verification, documentation and handover	Working local application, preservation evidence and final file report	STOP — Final acceptance
+The protected files and preservation requirements apply throughout every phase.
+Required report at each checkpoint
+OpenCode must provide:
+ 1. Phase completed.
+ 2. Work performed.
+ 3. Files created, edited, renamed or deleted.
+ 4. Verification actually performed.
+ 5. Passed and failed checks.
+ 6. Remaining limitations.
+ 7. Protected-file comparison.
+ 8. Decisions requiring review.
+ 9. Proposed next phase.
+10. Explicit statement that work has stopped.
+No continuation without your approval.
+13. Testing and acceptance requirements
+All existing testing requirements remain mandatory.
+Area	Required coverage
+Classic	Baseline comparison, Prism removal, preserved interactions
+Golden	Pearl, Obsidian, material quality and reference comparison
+Toggle	Touch, keyboard, reversal, persistence and reduced motion
+Authentication	Login, throttling, session expiry, logout and authorization
+Local publication	Persistence, conflicts, duplicate requests and interrupted saves
+Recovery	Missing configuration, unavailable storage and authentication failures
+Graphics	WebGPU, WebGL 2, Canvas, CSS and Static
+Lifecycle	Suspension, restoration, resizing, context loss and resource disposal
+Responsive design	Desktop, laptop, tablet, mobile and landscape
+Accessibility	Keyboard, focus, screen readers, contrast, zoom and motion
+Catalogue	Every manifest destination, category and canonical route
+Public pages	Navigation, content, metadata, footer and error states
+Games	All twelve protected experiences
+Tools	All fifty individual utilities and standalone applications
+Offline behavior	Existing service-worker applications
+Stability	Repeated previews, transitions, navigation and extended rendering
+Retain WCAG 2.2 AA as the engineering target.
+Performance objectives remain approximately 60 FPS on capable hardware and stable adaptive rendering on constrained devices, subject to measurement.
+Prioritize Chrome and run browser-intensive suites individually.
+Physical lower-powered hardware, stronger hardware, software rendering and mobile emulation must be distinguished in the final evidence.
+No unsupported performance, compatibility or accessibility claims.
+14. Principal risks and recovery
+Risk	Severity	Prevention and recovery
+Loss of untracked working files	Critical	Complete recoverable filesystem baseline
+Classic visual regression	High	Restricted changes and baseline comparison
+Accidental unrelated artwork removal	High	Dependency inspection and targeted restoration
+Game or tool regression	Critical	Protected hashes and functional regression
+Adaptive-controller replacement	Critical	Immutable protected controller
+Incorrect local publication claims	High	Environment-specific labels and verification
+Unauthorized publication	Critical	Server authorization, protected sessions and revocation
+Interrupted persistence	High	Atomic updates and reconciliation
+Configuration failure	High	Safe Classic fallback
+Reference mismatch	High	Mandatory prototype approval
+GPU overload	High	Measured adaptive budgets and fallbacks
+Graphics resource accumulation	High	Lifecycle management and endurance testing
+Incorrect catalogue	High	Auditable manifest and reconciliation
+Inaccurate public content	High	Owner confirmation and legal review
+Approval checkpoint bypass	Critical	Mandatory stop after every phase
+The original detailed risk and recovery requirements remain applicable wherever consistent with this revised scope.
+15. Remaining information and estimate
+Required from you
+- Original 10-second reference video.
+- Confirmation of any graphics work outside the inspected workspace.
+- Approval of the local persistence and authentication approach.
+- Verified support and security contact destinations.
+- Official operator and business information.
+- Confirmed release history.
+- Applicable legal and privacy information.
+- Explicit approval at each implementation checkpoint.
+Do not provide permanent administrator credentials through chat.
+Rough estimate
+The previous 34–64 engineering-day estimate remains a broad historical planning reference.
+It is not a guaranteed deadline. Visual iteration, hardware availability, security verification and approval turnaround may affect the actual effort.
+16. Final correction summary
+#	Requested correction	Status
+1	Remove outdated infrastructure instructions	✅ Superseded and excluded
+2	Distinguish local persistence from production-wide publishing	✅ Explicitly separated
+3	Remove only Prism while preserving unrelated artwork and recoverable sources	✅ Defined
+4	Verify the catalogue and require an auditable destination manifest	✅ Current count verified; full manifest mandatory in Phase 1
+5	Require explicit approval after every major phase	✅ Eleven mandatory stop points
+Final readiness assessment
+The authoritative master plan is complete and ready for your review, bro.
+Implementation remains unauthorized.
+Action	Status
+Final planning corrections	✅ Complete
+Read-only catalogue verification	✅ Complete
+Project files modified	None
+Project files created	None
+Project files deleted	None
+Implementation started	No
+Build Mode activated	No
+Phase 1 authorized	No
+I am stopping here in Plan Mode.
+Your future approval to begin implementation will authorize Phase 1 — Repository Inspection and Preservation Baseline only. Every subsequent phase will require its own explicit approval.
