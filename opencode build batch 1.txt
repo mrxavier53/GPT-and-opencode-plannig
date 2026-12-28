@@ -1,0 +1,168 @@
+Bro, I’ve read the complete Part 3 specification (https://github.com/mrxavier53/GPT-and-opencode-plannig) and inspected the current project.
+Pre-execution checks:
+✅ Working repository and existing changes inspected.
+✅ Original Golden reference video located and readable (720 × 1280, 10 seconds according to container metadata).
+✅ Adaptive graphics controller and protected files identified.
+✅ Node.js 24.15.0 supports native SQLite and Argon2.
+✅ Batch 1 scope and preservation requirements understood.
+Your latest instructions authorize Phases 1–3 as one continuous batch, superseding the individual approval checkpoints for this batch only.
+No files have been modified.
+Please switch to Build Mode. I’ll then execute Batch 1 directly, perform the required verification, provide the completion report and stop before Batch 2.
+Plan · GPT-6.3 Astra · 34.9s · 30.7 tok/s
+Switched agent from Plan to Build
+Instructions updated: core/agent
+ok bro u can procced to the build mode now.
+Bro, I’m starting Batch 1. This is a substantial change, especially the authentication and regression testing. I’ll work through the three phases in order and stop before Batch 2.
+Record the preservation baseline and catalogue.
+Separate layout routing while keeping Classic and Prism intact.
+Implement local authentication, isolated previews and transactional saves.
+Run the build, security checks and Chrome regressions.
+7 commands, 1 edit, 7 reads
+Bro, Phase 1 is recorded. I verified 448 copied originals and captured 1,296 hashes. The manifest accounts for 66 searchable destinations, the Tools hub, and four other HTML documents, including the ASCII README and a duplicate website directory. I’m moving to layout routing. Golden will use a plain structural page so we can test selection and previews without starting its visual design.
+7 commands, 2 edits, 1 read
+Both layout routes and their 404 responses passed a local HTTP check. The sampled game and Tools pages stayed independent. I’m now adding the protected manager using Node’s built-in Argon2id and SQLite support, so no new dependency or version change is needed.
+5 commands, 3 edits
+↳ Shell finished · node scripts/check.js
+2 commands
+The existing Chrome regression passed all 70 pages, 50 tools, 12 games, 68 internal links and three offline reloads. The hash comparison found only the seven expected edits to existing files, including two generated outputs. I’ll now test the manager against a disposable database, including lost save responses, stale revisions and session revocation.
+1 edit
+↳ Shell finished · node scripts/gameplay-check.js
+6 commands, 1 edit, 3 reads
+↳ Shell finished · node scripts/graphics-check.js
+7 commands
+Chrome passed the manager workflow, including login, both previews, cancelling a save, recovering from a lost response and logout. The separate gameplay and software graphics checks also passed. The local server is running on port 4174 with Classic selected. I left the administrator password unset, so /layout correctly blocks access until you set one privately.
+4 commands, 3 edits
+Bro, Batch 1 implementation is in place. The build, authentication, persistence, preview isolation, gameplay and software graphics checks passed.
+The final catalogue-recording regression is still running, and I’ve added an additional browser session-expiry check to run afterward.
+I’ll finish those checks before issuing the Batch 1 completion report. Batch 2 remains untouched.
+Build · GPT-6.3 Astra · 9m 53s · 41.0 tok/s
+↳ Shell finished · node scripts/check.js --record
+4 commands
+✅ Batch 1 — Completed
+Bro, all three phases have been implemented and verified. The final regression and additional session-expiry checks passed.
+1. Completion status
+Phase	Status
+Phase 1 — Inspection and preservation	✅ Complete
+Phase 2 — Layout architecture	✅ Complete
+Phase 3 — Local authentication and management	✅ Complete
+Version preserved: 21.0.1
+New dependencies: None
+Default layout: Classic
+2. Files changed
+Created — 20 project files
+Files
+batch1.md, catalogue.json
+app.js, auth.js, local.js, public.js, setup.js, store.js
+dashboard.html, login.html, shell.html, manager.css, manager.js
+golden.html, golden.js, registry.js
+projects.js
+batch1-check.js, catalogue.js, preservation-check.js
+Additional private local artifacts include the preservation snapshot, hash inventory, browser verification report and SQLite database.
+Modified — 8 files
+.gitignore
+package.json
+public/index.html
+src/lab.js
+scripts/build.js
+scripts/check.js
+dist/index.html
+dist/assets/lab.js
+The final two are generated build outputs.
+Renamed: None
+Deleted: None
+3. Verified catalogue
+Category	Count
+Games	12
+Individual tools	50
+Standalone utilities	4
+Searchable destinations	66
+Tools collection	1
+Distinct application and collection destinations	67
+Total HTML documents accounted for	71
+All 71 manifest records have corresponding verification results.
+No missing individual tool directories or duplicate catalogue identifiers were detected.
+Catalogue: docs/catalogue.json
+Browser evidence: .checks/batch1-catalogue.json
+4. Architecture implemented
+Independent Classic and Golden layout registration.
+Classic default and recovery fallback.
+Layout-aware homepage and 404 handling.
+Working /#projects and /#games routing.
+Protected Layout Manager and isolated previews.
+Transactional SQLite persistence.
+Revision-controlled updates and duplicate-request protection.
+Interrupted-save reconciliation.
+Independent game and tool delivery.
+Golden currently contains a functional structural page for routing verification. Its visual implementation remains reserved for Batch 2.
+5. Authentication and security
+Implemented:
+Server-side Argon2id password hashing.
+Cryptographically random salts.
+256-bit session tokens.
+Protected session-token digests.
+HttpOnly, Secure and SameSite cookies.
+30-minute idle and eight-hour absolute expiration.
+Logout and credential-replacement revocation.
+Login throttling.
+CSRF and origin validation.
+Strict layout validation.
+Administrative security headers.
+Safe authentication failure when credentials are unavailable.
+All management functionality is local-only.
+6. Build and testing results
+Verification	Result
+Production build	✅ Passed
+Chrome page regression	✅ 70/70
+Individual tools	✅ 50/50
+Games	✅ 12/12
+Gameplay regression	✅ 12/12
+Internal links	✅ 68
+Offline reloads	✅ 3/3
+External request failures	✅ 0
+Software WebGPU	✅ Passed
+Software WebGL 2	✅ Passed
+Canvas compatibility	✅ Passed
+Authentication and rejection	✅ Passed
+Session expiry and revocation	✅ Passed
+Login throttling and CSRF	✅ Passed
+Both layout previews	✅ Passed
+Preference isolation	✅ Passed
+Persistence across restart	✅ Passed
+Conflicting updates	✅ Passed
+Transaction rollback	✅ Passed
+Interrupted-save recovery	✅ Passed
+Layout-aware 404	✅ Passed
+Protected-file verification	✅ Passed
+7. Preservation results
+448 original files copied and recovery-verified.
+1,296 baseline hashes recorded.
+1,288 original files confirmed unchanged.
+Eight expected existing-file changes accounted for.
+All protected games, tools, adaptive graphics infrastructure, audio, branding, original Prism artwork, Ron Translator orbit, recovery archives and Ready to Upload/ remain unchanged.
+The original Golden reference video is accessible and preserved.
+8. Access your local application
+The local server is running:
+Homepage: http://127.0.0.1:4174/
+Layout Manager: http://127.0.0.1:4174/layout
+The administrator credential is intentionally unset for security. Until configured, the manager displays its protected unavailable state.
+To establish your private administrator password, run inside Legend With Server:
+npm run admin:setup
+Enter and confirm your password privately. Input is hidden.
+For subsequent local server starts:
+npm run local
+9. Remaining limitations
+Your personal administrator credential requires initial setup.
+Golden's visual design remains deliberately unimplemented.
+Physical-device and native hardware graphics validation remain outstanding.
+Local layout changes do not affect live visitors.
+No unresolved Batch 1 test failures remain.
+10. Batch 2 TODO
+Examine the original Golden reference video visually.
+Develop the isolated metallic material prototype.
+Review Pearl and Obsidian environments.
+Develop flowing folds and luminous reflections.
+Integrate adaptive rendering following visual approval.
+Develop the dimensional glass toggle and coordinated transitions.
+Batch 1 is finished, bro. ✅
+No Batch 2 work has begun. No commits, pushes, deployment, version changes or delivery-folder synchronization have been performed.
+Stopping here until you explicitly authorize Batch 2.
